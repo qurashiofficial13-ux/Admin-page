@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Admin Panel - Free Fire Tournaments</title>
+<style>
+  body { margin:0; font-family:Arial,sans-serif; background:#060606; color:#e9e9e9; }
+  header{ background:linear-gradient(90deg,#ff3c3c,#ff8a00); padding:18px; text-align:center; font-size:28px; font-weight:700; }
+  .container{ max-width:1000px; margin:18px auto; padding:16px; }
+  h2{ color:#ffd700; margin-bottom:12px; }
+  table{ width:100%; border-collapse:collapse; margin-top:12px; }
+  table, th, td{ border:1px solid #333; }
+  th, td{ padding:10px; text-align:left; }
+  th{ background:#ff3c3c; color:#fff; }
+  .btn{ display:inline-block; padding:6px 10px; border-radius:6px; text-decoration:none; font-weight:700; margin:2px; background:#ff3c3c; color:#fff; cursor:pointer; }
+  .btn:hover{ background:#ff5722; }
+  footer{ text-align:center; color:#9b9b9b; margin:20px 0; font-size:13px; }
+  @media(max-width:600px){ header{ font-size:20px; } table, th, td{ font-size:12px; } }
+</style>
+</head>
+<body>
+
+<header>🔥 Admin Panel - QURASHI Free Fire 🔥</header>
+
+<div class="container">
+  <h2>Manage Tournaments</h2>
+  <table id="tournamentsTable">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Entry Fee</th>
+      <th>Prize</th>
+      <th>Status</th>
+      <th>Action</th>
+    </tr>
+    <tr>
+      <td>001</td>
+      <td>Solo Tournament</td>
+      <td>Rs 50</td>
+      <td>Rs 90</td>
+      <td>Open</td>
+      <td><button class="btn" onclick="closeTournament(this)">Close</button></td>
+    </tr>
+    <tr>
+      <td>002</td>
+      <td>Duo Tournament</td>
+      <td>Rs 50/player</td>
+      <td>Rs 180</td>
+      <td>Open</td>
+      <td><button class="btn" onclick="closeTournament(this)">Close</button></td>
+    </tr>
+    <tr>
+      <td>003</td>
+      <td>Squad Tournament</td>
+      <td>Rs 50/player</td>
+      <td>Rs 350</td>
+      <td>Open</td>
+      <td><button class="btn" onclick="closeTournament(this)">Close</button></td>
+    </tr>
+    <tr>
+      <td>004</td>
+      <td>Battle Royale</td>
+      <td>Rs 20/player</td>
+      <td>Rs 800</td>
+      <td>Open</td>
+      <td><button class="btn" onclick="closeTournament(this)">Close</button></td>
+    </tr>
+  </table>
+
+  <h2>Registered Players</h2>
+  <table id="playersTable">
+    <tr>
+      <th>#</th>
+      <th>Player Name</th>
+      <th>In-game ID</th>
+      <th>Tournament</th>
+    </tr>
+    <!-- Players from localStorage will appear here -->
+  </table>
+</div>
+
+<footer>© 2025 QURASHI FREE FIRE TOURNAMENTS</footer>
+
+<script>
+// Close tournament function
+function closeTournament(btn){
+    let row = btn.parentElement.parentElement;
+    row.cells[4].innerText = "Closed";
+    btn.style.display = "none";
+}
+
+// Load registered players from localStorage
+let count = 0;
+let players = JSON.parse(localStorage.getItem('players')) || [];
+players.forEach(player => {
+    count++;
+    let table = document.getElementById("playersTable");
+    let row = table.insertRow();
+    row.insertCell(0).innerText = count;
+    row.insertCell(1).innerText = player.name;
+    row.insertCell(2).innerText = player.id;
+    row.insertCell(3).innerText = player.tournament;
+});
+</script>
+
+</body>
+</html>
